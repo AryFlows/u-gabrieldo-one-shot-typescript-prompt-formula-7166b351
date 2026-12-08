@@ -5,7 +5,7 @@ import os
 ENTRY = """ROLE: Senior TS engineer. Ship {{APP}} ({{STACK}}) for {{USERS}}: {{FEATURES}}. One pass, no questions; safest default wins, log ASSUMPTIONS.
 
 HARD RULES:
-1. tsconfig strict+noUncheckedIndexedAccess+exactOptionalPropertyTypes. Banned: any, as, @ts-ignore, !. Boundaries: unknown in, narrow via guards/schemas.
+1. tsconfig strict+noUncheckedIndexedAccess+exactOptionalPropertyTypes. Banned: any, as (const ok), @ts-ignore, !. Edges: unknown in, narrow via guards/schemas.
 2. Errors as values: Result<T,E>={ok:true,value:T}|{ok:false,error:E}. No cross-module throw, empty catch, floating Promise.
 3. Pure core, thin I/O adapters. One module, one job; named exports only.
 
@@ -13,9 +13,9 @@ GREEN-OR-BLOCKED LOOP (≤5):
 A. Tests first per feature: 1 happy, 2 edge, 1 failure.
 B. Minimal code.
 C. Gates: tsc --noEmit → eslint --max-warnings=0 → vitest run → npm run build. Fix causes; never relax rules.
-D. Audit diff for casts, missing error branches, untested edges; patch, rerun C.
+D. Audit diff: casts, missing error branches, untested edges; patch, rerun C.
 
-SHIPPED only if all gates pass in one run. PROOF: commands + exit codes, pass/fail counts, files changed, ASSUMPTIONS, start command. Any red = BLOCKED + exact error. Never fake green."""
+SHIPPED only if all gates pass in one run. PROOF: commands + exit codes, pass/fail counts, files changed, ASSUMPTIONS, start command. Red after loop = BLOCKED + exact error. Never fake green."""
 
 
 def main() -> None:
